@@ -1,0 +1,222 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {border-bottom: 1px solid $greyColor;}
+header {
+    display: grid;
+    grid-template-columns: 50px auto 44px;
+    column-gap: $gutter;
+    align-items: center; //vertically
+    padding: .5rem $gutter;
+    span {
+        font-size: 1.6rem;
+        font-weight: $lightWeight;
+        color: $primaryColor;
+    }
+} // end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+
+#hamburgerButton {
+    width: 44px;
+    height: 44px;
+    background: none;
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #444;
+    &:before{
+        content: "\2630";
+    }
+}
+
+nav {
+    background-color: #f7f7f7;
+    width: 180px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    ul{
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        li{
+            display: block;
+            list-style-type: none;
+            a{
+                display: block;
+                padding: 0.75rem $gutter;
+                text-align: right;
+                color: $primaryColor;
+                text-decoration: none;
+                font-weight: $normalWeight;
+                border-bottom: #e0e0e0 1px solid;
+            }
+            a:hover {
+                text-decoration: underline;
+        }
+    }
+
+        li.active a {
+            background-color: $accentColor;
+            color: #fff;
+        }
+}
+}
+
+.moveOver #hamburgerButton:before {
+    content: "\2715";
+}
+
+.moveOver > .content {
+    transform: translateX(-180px); // moves the content to the left by the width of the nav
+    transition: transform .5s ease // adds a smooth transition effect
+}
+
+#pageWrapper {
+    position: relative; // ensures that the nav is positioned relative to this container
+    overflow-x: hidden; // prevents horizontal scrolling when the nav is open
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1 {
+        padding: 1rem $gutter.5rem $gutter;
+        font-size: 1.5rem;
+        color: $secondaryColor;
+        font-weight: $lightWeight
+    }
+    p {
+        padding: .5rem $gutter;
+        color: #333;
+        line-height: $leading;
+    }
+
+
+    #hotelsContainer{
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        .hotel-card{
+            display: grid;
+            grid-template-areas: "hotel_name"
+                                 "hotel_image"
+                                 "hotel_phone"
+                                 "hotel_address"
+                                 "hotel_button";
+            background: #fff;
+            border: 1px solid rgba(29, 41, 95, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 1rem;
+        }
+
+        img{
+            grid-area: hotel_image;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+        }
+
+        h2{
+            grid-area: hotel_name;
+            font-size: 1.2rem;
+            color: $primaryColor;
+            margin: 0;
+            padding: 0 1rem 1rem 0;
+            line-height: 1.2;
+        }
+
+        a{
+            grid-area: hotel_phone;
+            color: $secondaryColor;
+            text-decoration: none;
+            padding: 0.5rem 0 0 0;
+            font-weight: $normalWeight;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        address{
+            grid-area: hotel_address;
+            font-style: normal;
+            color: #555;
+            padding: 0.5rem 0rem 0 0;
+            line-height: $leading;
+        }
+
+        button{
+            grid-area: hotel_button;
+            margin: 0.75rem  0rem 0 0;
+            padding: 0.75rem 1rem;
+            border: 0;
+            border-radius: 999px;
+            background: $accentColor;
+            color: #fff;
+            font-weight: $normalWeight;
+            cursor: pointer;
+            justify-self: start;
+        }
+
+        button:hover {
+            background: darken($accentColor, 10%);
+        }
+    }
+
+}// end main
+
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $primaryColor
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: $greyColor;
+    text-align: center;
+    line-height: $leading;
+    a {color: $greyColor;}
+}// end footer
